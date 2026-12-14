@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%236646EE'/%3E%3C/svg%3E">
-<title>Зимние ракурсы · 4 варианта оформления</title>
+<title>Зимние ракурсы · Раунд 2 (4 варианта оформления)</title>
 <style>
 /* Токены доски.
    Цвет: нейтраль #F2F2F4 - чтобы и светлые, и графитовые слайды читались по краю;
@@ -15,7 +15,7 @@
 :root{
   --bg:#F2F2F4; --surface:#FFFFFF; --ink:#18181B; --muted:#5B5B66; --line:rgba(24,24,27,.10);
   --frame:rgba(0,0,0,.08); --accent:#6646EE; --on-accent:#FFFFFF; --accent-soft:#E9E4FF;
-  --lb-bg:rgba(16,16,18,.985); --lb-ink:#EDEDF0; --lb-muted:#A3A3AE;
+  --lb-bg:#0C0C0E; --lb-ink:#EDEDF0; --lb-muted:#A3A3AE;
   --shadow:0 1px 2px rgba(24,20,48,.06), 0 8px 24px rgba(24,20,48,.06);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
   --t-xs:14px; --t-s:16px; --t-m:18px; --t-l:24px; --t-xl:clamp(28px, 2.2vw + 18px, 44px);
@@ -71,18 +71,20 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 .ref-head{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s3)}
 .ref-head h2{margin:0;font-size:var(--t-s);font-weight:600}
 .ref-head p{margin:0;font-size:var(--t-xs);color:var(--muted)}
+.ref-post + .ref-post{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
+.ref-post h3{margin:0 0 var(--s3);font-size:var(--t-xs);font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 
 /* Ряды вариантов */
 .variant{padding:var(--s7) 0 0}
 .variant:last-child{padding-bottom:var(--s9)}
 .v-head{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
-.v-letter{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+.v-letter{display:inline-grid;place-items:center;min-width:40px;height:32px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent);
   font-weight:700;font-size:var(--t-s);flex:none;align-self:center}
 [data-theme="dark"] .v-letter{color:#C9BCFF}
 .v-head h2{margin:0;font-size:var(--t-l);line-height:1.2;font-weight:600}
 .v-desc{margin:0 0 var(--s4);color:var(--muted)}
 
-.grid{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:var(--s4)}
+.grid{display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:var(--s3)}
 [data-size="large"] .grid{grid-template-columns:repeat(3, minmax(0,1fr));gap:var(--s5)}
 .ref .grid{gap:var(--s3)}
 .card{margin:0;min-width:0}
@@ -180,8 +182,8 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 <header class="top">
   <div class="wrap">
     <p class="kicker">Phygital+ · карусель «Зимние ракурсы»</p>
-    <h1>Зимние ракурсы · 4&nbsp;варианта оформления</h1>
-    <p class="lead">5 опорных слайдов для выбора направления — после выбора соберём все 15&nbsp;слайдов в&nbsp;утверждённом стиле.</p>
+    <h1>Зимние ракурсы · Раунд&nbsp;2 (4&nbsp;варианта оформления)</h1>
+    <p class="lead">По 6&nbsp;слайдов подряд (обложка, 4&nbsp;соседних приёма и&nbsp;финал), чтобы оценить цельность серии. После выбора соберём все 15&nbsp;слайдов.</p>
   </div>
 </header>
 
@@ -194,7 +196,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
         <button type="button" data-mode="carousel" aria-pressed="false">Карусель</button>
       </div>
     </div>
-    <label class="switch"><input type="checkbox" id="refToggle"><span class="track" aria-hidden="true"></span><span>Показать референс P+</span></label>
+    <label class="switch"><input type="checkbox" id="refToggle"><span class="track" aria-hidden="true"></span><span>Показать референсы P+</span></label>
     <span class="spacer"></span>
     <div class="group" id="sizeGroup">
       <span class="group-label">Масштаб</span>
@@ -213,11 +215,10 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   </div>
 </div>
 
-<section class="ref" id="ref" hidden aria-label="Референс Phygital+">
+<section class="ref" id="ref" hidden aria-label="Референсы Phygital+">
   <div class="wrap">
-    <div class="ref-box">
-      <div class="ref-head"><h2>Референс Phygital+</h2><p>Пример фирменной подачи — для сравнения с вариантами ниже</p></div>
-      <div class="grid" id="refGrid"></div>
+    <div class="ref-box" id="refBox">
+      <div class="ref-head"><h2>Референсы Phygital+</h2><p>Примеры фирменной подачи — для сравнения с вариантами ниже</p></div>
     </div>
   </div>
 </section>
@@ -250,19 +251,20 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     <figure class="lb-fig" id="lbFig"><img class="lo" id="lbLo" alt=""><img class="hi" id="lbHi" alt=""></figure>
     <button type="button" class="icon-btn next" id="lbNext" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <p class="lb-hint"><kbd>←</kbd> <kbd>→</kbd> слайды · <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> или <kbd>1</kbd>–<kbd>4</kbd> — вариант на этом же слайде · <kbd>Esc</kbd> — закрыть</p>
+  <p class="lb-hint"><kbd>←</kbd> <kbd>→</kbd> слайды · <kbd>1</kbd>–<kbd>4</kbd> — вариант 2A–2D на этом же слайде · <kbd>Esc</kbd> — закрыть</p>
 </div>
 
 <script>
 (function(){
-  var SLIDES = ['Обложка', 'Снежный ангел сверху', 'Из-за плеча', 'Зеркало льда', 'Как повторить'];
+  var SLIDES = ['Обложка', 'Снежный ангел сверху', 'Ступня крупным планом', 'Из-за плеча', 'Вспышка в снегопад', 'Как повторить'];
   var VARIANTS = [
-    {id:'a', name:'Прямой брендбук P+', desc:'Фирменные цвета P+ по кругу — светлый, лаванда, графит; ровный кадр и промт под тонкой линией.'},
-    {id:'b', name:'Воздушная асимметрия', desc:'Много воздуха, лёгкие крупные номера приёмов, кадры на разной высоте.'},
-    {id:'c', name:'Типографика со скриптом', desc:'Журнальный заголовок со ступенькой и каллиграфическим акцентом, как на обложке фестиваля.'},
-    {id:'d', name:'Контрастный тёмно-лавандовый', desc:'Графит и лаванда: крупный кадр и квадратная деталь рядом — акцент на самом ракурсе.'}
+    {id:'2a', name:'Единая светлая серия', desc:'Один светлый фон на всей серии; внутри слайда мягко чередуются стороны кадра и фиолетовые акценты.'},
+    {id:'2b', name:'Через один: светлый и лаванда', desc:'Единая сетка и спокойный ритм фонов через один: офф-вайт и мягкий лавандовый градиент, без тёмных скачков.'},
+    {id:'2c', name:'Светлая серия со скриптом', desc:'Ступенчатый заголовок и каллиграфия на обложке и финале, один чистый светлый фон и смена акцентов внутри.'},
+    {id:'2d', name:'Тёмный холст Phygital+', desc:'Градиентная обложка с полосами и единый тёмный точечный холст на всех слайдах приёмов и финале.'}
   ];
-  var REF_COUNT = 5;
+  var REFS = {r1:{name:'Пост 1 · Dprofile', count:5}, r2:{name:'Пост 2 · Видеомодели', count:6}};
+  function isRef(set){ return !!REFS[set]; }
   function src(set, i, small){ return 'assets/' + set + '/' + (i + 1) + (small ? '-s' : '') + '.webp'; }
   function L(v){ return v.id.toUpperCase(); }
   function $(id){ return document.getElementById(id); }
@@ -271,7 +273,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   function card(set, i, label, caption){
     var f = el('figure', {'class':'card'});
     var b = el('button', {'type':'button', 'class':'shot', 'aria-label':label, 'data-set':set, 'data-i':i});
-    var w = set === 'ref' ? 512 : 540, h = set === 'ref' ? 640 : 675;
+    var w = isRef(set) ? 512 : 540, h = isRef(set) ? 640 : 675;
     var img = el('img', {'src':src(set, i, true), 'width':w, 'height':h, 'alt':label, 'loading': i < 3 ? 'eager' : 'lazy', 'decoding':'async'});
     b.appendChild(img); f.appendChild(b);
     f.appendChild(el('figcaption', {}, caption));
@@ -294,8 +296,13 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     });
     w.appendChild(g); s.appendChild(w); board.appendChild(s);
   });
-  var refGrid = $('refGrid');
-  for (var r = 0; r < REF_COUNT; r++) refGrid.appendChild(card('ref', r, 'Референс Phygital+, фото ' + (r + 1), '<b>' + (r + 1) + '</b><span>Пример Phygital+</span>'));
+  Object.keys(REFS).forEach(function(key){
+    var p = REFS[key], box = el('div', {'class':'ref-post'});
+    box.appendChild(el('h3', {}, p.name));
+    var g = el('div', {'class':'grid'});
+    for (var r = 0; r < p.count; r++) g.appendChild(card(key, r, 'Референс Phygital+, ' + p.name + ', слайд ' + (r + 1), '<b>' + (r + 1) + '</b><span>Пример Phygital+</span>'));
+    box.appendChild(g); $('refBox').appendChild(box);
+  });
 
   document.addEventListener('click', function(e){
     var b = e.target.closest('.shot');
@@ -337,7 +344,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     var d = el('button', {'type':'button', 'class':'dot', 'aria-label':'Слайд ' + (i + 1) + ' — ' + t, 'data-i':i});
     carDots.appendChild(d);
   });
-  seg(carSeg, 'data-v', function(k){ car.v = +k; car.i = 0; renderCar(true); });
+  seg(carSeg, 'data-v', function(k){ car.v = +k; renderCar(); });
   carDots.addEventListener('click', function(e){ var d = e.target.closest('.dot'); if (d){ car.i = +d.getAttribute('data-i'); renderCar(); } });
   $('carPrev').addEventListener('click', function(){ stepCar(-1); });
   $('carNext').addEventListener('click', function(){ stepCar(1); });
@@ -378,12 +385,12 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 
   /* Крупный просмотр */
   var lb = $('lb'), lbSeg = $('lbSeg'), lbLo = $('lbLo'), lbHi = $('lbHi');
-  var st = {set:'a', i:0}, lastFocus = null, cache = {};
+  var st = {set:'2a', i:0}, lastFocus = null, cache = {};
   VARIANTS.forEach(function(v){
     lbSeg.appendChild(el('button', {'type':'button', 'data-set':v.id, 'aria-pressed':'false', 'title':'Вариант ' + L(v) + ' — ' + v.name}, L(v)));
   });
   seg(lbSeg, 'data-set', function(s){ st.set = s; renderLb(); });
-  function count(){ return st.set === 'ref' ? REF_COUNT : SLIDES.length; }
+  function count(){ return isRef(st.set) ? REFS[st.set].count : SLIDES.length; }
   function preload(set, i){ var u = src(set, i); if (!cache[u]){ var im = new Image(); im.decoding = 'async'; im.src = u; cache[u] = im; } return cache[u]; }
   function openLb(set, i){
     lastFocus = document.activeElement;
@@ -395,8 +402,8 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function renderLb(){
-    var isRef = st.set === 'ref';
-    lbSeg.hidden = isRef;
+    var ref = isRef(st.set);
+    lbSeg.hidden = ref;
     press(lbSeg, 'data-set', st.set);
     var u = src(st.set, st.i);
     lbHi.classList.remove('ready');
@@ -406,9 +413,9 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     lbHi.setAttribute('data-u', u); lbHi.src = u;
     if (im.complete && im.naturalWidth) show(); else { im.addEventListener('load', show, {once:true}); lbHi.addEventListener('load', show, {once:true}); }
     var cap;
-    if (isRef){
-      cap = '<b>Референс Phygital+</b>Фото ' + (st.i + 1) + ' / ' + REF_COUNT;
-      lbHi.alt = 'Референс Phygital+, фото ' + (st.i + 1);
+    if (ref){
+      cap = '<b>Референс Phygital+ · ' + REFS[st.set].name + '</b>Слайд ' + (st.i + 1) + ' / ' + count();
+      lbHi.alt = 'Референс Phygital+, ' + REFS[st.set].name + ', слайд ' + (st.i + 1);
     } else {
       var v = VARIANTS.filter(function(x){ return x.id === st.set; })[0];
       cap = '<b>Вариант ' + L(v) + ' — ' + v.name + '</b>Слайд ' + (st.i + 1) + ' / ' + SLIDES.length + ' · ' + SLIDES[st.i];
@@ -435,9 +442,9 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
       if (e.key === 'Escape'){ closeLb(); e.preventDefault(); return; }
       if (e.key === 'ArrowLeft'){ stepLb(-1); e.preventDefault(); return; }
       if (e.key === 'ArrowRight'){ stepLb(1); e.preventDefault(); return; }
-      if (st.set !== 'ref'){
+      if (!isRef(st.set)){
         var k = e.key.toLowerCase();
-        var map = {a:'a', b:'b', c:'c', d:'d', '1':'a', '2':'b', '3':'c', '4':'d', 'ф':'a', 'и':'b', 'с':'c', 'в':'d'};
+        var map = {'1':'2a', '2':'2b', '3':'2c', '4':'2d', a:'2a', b:'2b', c:'2c', d:'2d', 'ф':'2a', 'и':'2b', 'с':'2c', 'в':'2d'};
         if (map[k]){ st.set = map[k]; renderLb(); e.preventDefault(); }
       }
       if (e.key === 'Tab'){
@@ -452,16 +459,18 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     if (!$('carousel').hidden){
       if (e.key === 'ArrowLeft'){ stepCar(-1); e.preventDefault(); }
       if (e.key === 'ArrowRight'){ stepCar(1); e.preventDefault(); }
+      var n = {'1':0, '2':1, '3':2, '4':3}[e.key];
+      if (n != null){ car.v = n; renderCar(); e.preventDefault(); }
     }
   });
 
-  /* Ссылки на состояние: #ref, #carousel, #carousel-b, #view-c3 (крупный просмотр варианта C, слайд 3) */
-  var h = location.hash;
+  /* Ссылки на состояние: #ref, #carousel, #carousel-2b, #view-2c3 (крупный просмотр варианта 2C, слайд 3) */
+  var h = location.hash.toLowerCase();
   if (h.indexOf('ref') > -1){ $('refToggle').checked = true; $('ref').hidden = false; }
-  var m = h.match(/carousel(?:-([abcd]))?/);
+  var m = h.match(/carousel(?:-2?([abcd]))?/);
   if (m){ if (m[1]) car.v = 'abcd'.indexOf(m[1]); setMode('carousel'); }
-  m = h.match(/view-([abcd])([1-5])/);
-  if (m) openLb(m[1], +m[2] - 1);
+  m = h.match(/view-2?([abcd])([1-6])/);
+  if (m) openLb('2' + m[1], +m[2] - 1);
 })();
 </script>
 </body>
