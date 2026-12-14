@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%236646EE'/%3E%3C/svg%3E">
+<title>Зимние ракурсы · 4 варианта оформления</title>
+<style>
+/* Токены доски.
+   Цвет: нейтраль #F2F2F4 - чтобы и светлые, и графитовые слайды читались по краю;
+   акцент - фиолетовый Phygital+ со слайдов (#7C5CFF), для заливок затемнён до #6646EE ради контраста белого текста 5,5:1.
+   Шрифт: системный гротеск - кириллица есть везде, внешние шрифты не грузятся (быстро с мобильного).
+   Движение: 150-250 мс, только opacity и transform. */
+:root{
+  --bg:#F2F2F4; --surface:#FFFFFF; --ink:#18181B; --muted:#5B5B66; --line:rgba(24,24,27,.10);
+  --frame:rgba(0,0,0,.08); --accent:#6646EE; --on-accent:#FFFFFF; --accent-soft:#E9E4FF;
+  --lb-bg:rgba(16,16,18,.985); --lb-ink:#EDEDF0; --lb-muted:#A3A3AE;
+  --shadow:0 1px 2px rgba(24,20,48,.06), 0 8px 24px rgba(24,20,48,.06);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --t-xs:14px; --t-s:16px; --t-m:18px; --t-l:24px; --t-xl:clamp(28px, 2.2vw + 18px, 44px);
+  --r-s:6px; --r-m:10px; --r-pill:999px;
+  --font:"Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --d-fast:150ms; --d-mid:240ms; --ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1240px; --pad:clamp(16px, 3vw, 40px);
+}
+[data-theme="dark"]{
+  --bg:#161618; --surface:#202024; --ink:#EDEDF0; --muted:#A3A3AE; --line:rgba(255,255,255,.10);
+  --frame:rgba(255,255,255,.10); --accent-soft:#2C2550;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t-s)/1.45 var(--font);
+  transition:background-color var(--d-mid) var(--ease), color var(--d-mid) var(--ease)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+[hidden]{display:none !important}
+
+/* Шапка */
+.top{padding:var(--s7) 0 var(--s5)}
+.kicker{margin:0 0 var(--s3);font-size:var(--t-xs);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.lead{margin:var(--s3) 0 0;font-size:var(--t-m);color:var(--muted);max-width:60ch}
+
+/* Панель управления */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);padding-top:var(--s3);padding-bottom:var(--s3)}
+.group{display:flex;align-items:center;gap:var(--s2)}
+.group-label{font-size:var(--t-xs);color:var(--muted)}
+.seg{display:inline-flex;padding:3px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:500;
+  color:var(--muted);transition:background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.switch{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--t-xs);font-weight:500;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:36px;height:20px;border-radius:var(--r-pill);background:var(--line);position:relative;flex:none;
+  border:1px solid var(--line);transition:background-color var(--d-fast) var(--ease)}
+.switch .track::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform var(--d-fast) var(--ease)}
+.switch input:checked + .track{background:var(--accent)}
+.switch input:checked + .track::after{transform:translateX(16px);background:#fff}
+.switch input:focus-visible + .track, .seg button:focus-visible, .shot:focus-visible, .icon-btn:focus-visible, .dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.spacer{flex:1}
+
+/* Референс */
+.ref{padding:var(--s5) 0 var(--s2)}
+.ref-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4)}
+.ref-head{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin:0 0 var(--s3)}
+.ref-head h2{margin:0;font-size:var(--t-s);font-weight:600}
+.ref-head p{margin:0;font-size:var(--t-xs);color:var(--muted)}
+
+/* Ряды вариантов */
+.variant{padding:var(--s7) 0 0}
+.variant:last-child{padding-bottom:var(--s9)}
+.v-head{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
+.v-letter{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-weight:700;font-size:var(--t-s);flex:none;align-self:center}
+[data-theme="dark"] .v-letter{color:#C9BCFF}
+.v-head h2{margin:0;font-size:var(--t-l);line-height:1.2;font-weight:600}
+.v-desc{margin:0 0 var(--s4);color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(5, minmax(0,1fr));gap:var(--s4)}
+[data-size="large"] .grid{grid-template-columns:repeat(3, minmax(0,1fr));gap:var(--s5)}
+.ref .grid{gap:var(--s3)}
+.card{margin:0;min-width:0}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--frame);border-radius:var(--r-s);overflow:hidden;background:var(--surface);
+  aspect-ratio:4/5;transition:transform var(--d-fast) var(--ease), box-shadow var(--d-fast) var(--ease)}
+.shot img{width:100%;height:100%;object-fit:cover}
+@media (hover:hover){ .shot:hover{transform:translateY(-2px);box-shadow:var(--shadow)} }
+.card figcaption{display:flex;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-xs);color:var(--muted);line-height:1.3}
+.card figcaption b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Карусель */
+.car{padding:var(--s6) 0 var(--s8);display:flex;flex-direction:column;align-items:center;text-align:center}
+.car-name{margin:var(--s4) 0 var(--s1);font-size:var(--t-l);font-weight:600;line-height:1.2}
+.car-desc{margin:0 0 var(--s4);color:var(--muted);max-width:75ch}
+#carousel{min-height:100svh}
+.viewport{width:min(100%, 560px, calc((100svh - 370px) * .8));min-width:min(100%, 280px);aspect-ratio:4/5;overflow:hidden;
+  border-radius:var(--r-s);border:1px solid var(--frame);background:var(--surface);touch-action:pan-y;cursor:zoom-in}
+.car-track{display:flex;height:100%;transition:transform var(--d-mid) var(--ease)}
+.car-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:var(--s4);margin-top:var(--s4)}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  transition:background-color var(--d-fast) var(--ease)}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:var(--s1)}
+.dot{width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.35;transition:opacity var(--d-fast) var(--ease), transform var(--d-fast) var(--ease)}
+.dot[aria-current="true"]::before{background:var(--accent);opacity:1;transform:scale(1.25)}
+[data-theme="dark"] .dot[aria-current="true"]::before{background:#A996FF}
+.car-count{margin:var(--s2) 0 0;font-size:var(--t-xs);color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Крупный просмотр */
+.lb{outline:none;position:fixed;inset:0;z-index:50;background:var(--lb-bg);color:var(--lb-ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  animation:fade var(--d-mid) var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb-top{display:flex;align-items:center;gap:var(--s3) var(--s4);flex-wrap:wrap;padding:var(--s3) var(--pad)}
+.lb .seg{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.lb .seg button{color:var(--lb-muted);min-width:44px;font-size:var(--t-s);font-weight:600}
+.lb .seg button[aria-pressed="true"]{color:#fff}
+.lb-cap{margin:0;font-size:var(--t-xs);color:var(--lb-muted);line-height:1.35;min-width:0;flex:1}
+.lb-cap b{display:block;color:var(--lb-ink);font-size:var(--t-s);font-weight:600}
+.lb .icon-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:var(--lb-ink)}
+.lb-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;gap:var(--s4);padding:0 var(--pad);min-height:0;height:100%}
+.lb-fig{position:relative;margin:0 auto;height:100%;max-height:100%;aspect-ratio:4/5;max-width:100%;min-height:0;touch-action:pan-y}
+.lb-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:var(--r-s);user-select:none;-webkit-user-drag:none}
+.lb-fig .hi{opacity:0;transition:opacity var(--d-fast) var(--ease)}
+.lb-fig .hi.ready{opacity:1}
+.lb-hint{margin:0;padding:var(--s3) var(--pad);text-align:center;font-size:var(--t-xs);color:var(--lb-muted)}
+.lb-hint kbd{font:inherit;padding:1px 6px;border:1px solid rgba(255,255,255,.18);border-radius:4px;color:var(--lb-ink)}
+
+@media (hover:hover){
+  .icon-btn:not(:disabled):hover{background:var(--accent-soft)}
+  .lb .icon-btn:hover{background:rgba(255,255,255,.14)}
+  .seg button[aria-pressed="false"]:hover{color:var(--ink)}
+  .lb .seg button[aria-pressed="false"]:hover{color:#fff}
+}
+
+/* Телефон и узкие окна */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(3, minmax(0,1fr))}
+  [data-size="large"] .grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .top{padding:var(--s6) 0 var(--s4)}
+  .lead{font-size:var(--t-s)}
+  .bar{position:static}
+  .bar-in{gap:var(--s2) var(--s3)}
+  .group-label{display:none}
+  .seg button{padding:6px 12px}
+  .grid, [data-size="large"] .grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 calc(-1 * var(--pad));padding:0 var(--pad) var(--s1);scroll-padding:0 var(--pad);gap:var(--s3)}
+  [data-size="large"] .grid{grid-auto-columns:82%}
+  .grid::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start}
+  .variant{padding-top:var(--s6)}
+  .v-head h2{font-size:20px}
+  .viewport{width:min(100%, calc((100svh - 400px) * .8))}
+  .car-name{font-size:20px}
+  .car{padding-top:var(--s4)}
+  .lb-top{padding-top:var(--s2);padding-bottom:var(--s2);justify-content:space-between}
+  .lb-cap{order:3;flex-basis:100%}
+  .lb-stage{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:var(--s3);padding-bottom:var(--s4)}
+  .lb-fig{grid-column:1 / -1;grid-row:1}
+  .lb-stage .prev{grid-row:2;justify-self:end}
+  .lb-stage .next{grid-row:2;justify-self:start}
+  .lb-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{transition-duration:1ms !important;animation-duration:1ms !important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Phygital+ · карусель «Зимние ракурсы»</p>
+    <h1>Зимние ракурсы · 4&nbsp;варианта оформления</h1>
+    <p class="lead">5 опорных слайдов для выбора направления — после выбора соберём все 15&nbsp;слайдов в&nbsp;утверждённом стиле.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <div class="group">
+      <span class="group-label">Режим</span>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-mode="board" aria-pressed="true">Доска</button>
+        <button type="button" data-mode="carousel" aria-pressed="false">Карусель</button>
+      </div>
+    </div>
+    <label class="switch"><input type="checkbox" id="refToggle"><span class="track" aria-hidden="true"></span><span>Показать референс P+</span></label>
+    <span class="spacer"></span>
+    <div class="group" id="sizeGroup">
+      <span class="group-label">Масштаб</span>
+      <div class="seg" id="sizeSeg">
+        <button type="button" data-size="compact" aria-pressed="true">Компактно</button>
+        <button type="button" data-size="large" aria-pressed="false">Крупно</button>
+      </div>
+    </div>
+    <div class="group">
+      <span class="group-label">Фон</span>
+      <div class="seg" id="themeSeg">
+        <button type="button" data-theme="light" aria-pressed="true">Светлый</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Тёмный</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="ref" id="ref" hidden aria-label="Референс Phygital+">
+  <div class="wrap">
+    <div class="ref-box">
+      <div class="ref-head"><h2>Референс Phygital+</h2><p>Пример фирменной подачи — для сравнения с вариантами ниже</p></div>
+      <div class="grid" id="refGrid"></div>
+    </div>
+  </div>
+</section>
+
+<main id="board" data-size="compact"></main>
+
+<main id="carousel" hidden>
+  <div class="wrap car">
+    <div class="seg" id="carSeg" aria-label="Вариант"></div>
+    <p class="car-name" id="carName"></p>
+    <p class="car-desc" id="carDesc"></p>
+    <div class="viewport" id="carView" aria-live="polite"><div class="car-track" id="carTrack"></div></div>
+    <div class="ctrls">
+      <button type="button" class="icon-btn" id="carPrev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="dots" id="carDots"></div>
+      <button type="button" class="icon-btn" id="carNext" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="car-count" id="carCount"></p>
+  </div>
+</main>
+
+<div class="lb" id="lb" tabindex="-1" role="dialog" aria-modal="true" aria-label="Крупный просмотр слайда" hidden>
+  <div class="lb-top">
+    <div class="seg" id="lbSeg" aria-label="Вариант на этом же слайде"></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <button type="button" class="icon-btn" id="lbClose" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button type="button" class="icon-btn prev" id="lbPrev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <figure class="lb-fig" id="lbFig"><img class="lo" id="lbLo" alt=""><img class="hi" id="lbHi" alt=""></figure>
+    <button type="button" class="icon-btn next" id="lbNext" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <p class="lb-hint"><kbd>←</kbd> <kbd>→</kbd> слайды · <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> или <kbd>1</kbd>–<kbd>4</kbd> — вариант на этом же слайде · <kbd>Esc</kbd> — закрыть</p>
+</div>
+
+<script>
+(function(){
+  var SLIDES = ['Обложка', 'Снежный ангел сверху', 'Из-за плеча', 'Зеркало льда', 'Как повторить'];
+  var VARIANTS = [
+    {id:'a', name:'Прямой брендбук P+', desc:'Фирменные цвета P+ по кругу — светлый, лаванда, графит; ровный кадр и промт под тонкой линией.'},
+    {id:'b', name:'Воздушная асимметрия', desc:'Много воздуха, лёгкие крупные номера приёмов, кадры на разной высоте.'},
+    {id:'c', name:'Типографика со скриптом', desc:'Журнальный заголовок со ступенькой и каллиграфическим акцентом, как на обложке фестиваля.'},
+    {id:'d', name:'Контрастный тёмно-лавандовый', desc:'Графит и лаванда: крупный кадр и квадратная деталь рядом — акцент на самом ракурсе.'}
+  ];
+  var REF_COUNT = 5;
+  function src(set, i, small){ return 'assets/' + set + '/' + (i + 1) + (small ? '-s' : '') + '.webp'; }
+  function L(v){ return v.id.toUpperCase(); }
+  function $(id){ return document.getElementById(id); }
+  function el(tag, attrs, html){ var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+
+  function card(set, i, label, caption){
+    var f = el('figure', {'class':'card'});
+    var b = el('button', {'type':'button', 'class':'shot', 'aria-label':label, 'data-set':set, 'data-i':i});
+    var w = set === 'ref' ? 512 : 540, h = set === 'ref' ? 640 : 675;
+    var img = el('img', {'src':src(set, i, true), 'width':w, 'height':h, 'alt':label, 'loading': i < 3 ? 'eager' : 'lazy', 'decoding':'async'});
+    b.appendChild(img); f.appendChild(b);
+    f.appendChild(el('figcaption', {}, caption));
+    return f;
+  }
+
+  /* Доска */
+  var board = $('board');
+  VARIANTS.forEach(function(v){
+    var s = el('section', {'class':'variant', 'id':'variant-' + v.id});
+    var w = el('div', {'class':'wrap'});
+    var head = el('div', {'class':'v-head'});
+    head.appendChild(el('span', {'class':'v-letter', 'aria-hidden':'true'}, L(v)));
+    head.appendChild(el('h2', {}, 'Вариант ' + L(v) + ' — ' + v.name));
+    w.appendChild(head);
+    w.appendChild(el('p', {'class':'v-desc'}, v.desc));
+    var g = el('div', {'class':'grid'});
+    SLIDES.forEach(function(t, i){
+      g.appendChild(card(v.id, i, 'Вариант ' + L(v) + ', слайд ' + (i + 1) + ' — ' + t, '<b>' + (i + 1) + '</b><span>' + t + '</span>'));
+    });
+    w.appendChild(g); s.appendChild(w); board.appendChild(s);
+  });
+  var refGrid = $('refGrid');
+  for (var r = 0; r < REF_COUNT; r++) refGrid.appendChild(card('ref', r, 'Референс Phygital+, фото ' + (r + 1), '<b>' + (r + 1) + '</b><span>Пример Phygital+</span>'));
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.shot');
+    if (b) openLb(b.getAttribute('data-set'), +b.getAttribute('data-i'));
+  });
+
+  /* Переключатели */
+  function seg(container, attr, onPick){
+    container.addEventListener('click', function(e){
+      var b = e.target.closest('button[' + attr + ']'); if (!b) return;
+      container.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      onPick(b.getAttribute(attr));
+    });
+  }
+  function press(container, attr, val){
+    container.querySelectorAll('button[' + attr + ']').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute(attr) === val ? 'true' : 'false'); });
+  }
+  seg($('modeSeg'), 'data-mode', setMode);
+  seg($('sizeSeg'), 'data-size', function(s){ board.setAttribute('data-size', s); $('ref').setAttribute('data-size', s); });
+  seg($('themeSeg'), 'data-theme', function(t){ document.documentElement.setAttribute('data-theme', t); try{ localStorage.setItem('board-theme', t); }catch(_){} });
+  try{ var saved = localStorage.getItem('board-theme'); if (saved === 'dark'){ document.documentElement.setAttribute('data-theme', 'dark'); press($('themeSeg'), 'data-theme', 'dark'); } }catch(_){}
+  $('refToggle').addEventListener('change', function(){ $('ref').hidden = !this.checked; });
+
+  function setMode(m){
+    board.hidden = m !== 'board';
+    $('carousel').hidden = m !== 'carousel';
+    $('sizeGroup').hidden = m !== 'board';
+    press($('modeSeg'), 'data-mode', m);
+    if (m === 'carousel'){ renderCar(); var bar = document.querySelector('.bar'); var y = $('carousel').getBoundingClientRect().top + scrollY - (getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0); window.scrollTo(0, Math.max(0, y)); }
+  }
+
+  /* Карусель */
+  var car = {v:0, i:0};
+  var carSeg = $('carSeg'), carTrack = $('carTrack'), carDots = $('carDots');
+  VARIANTS.forEach(function(v, k){
+    carSeg.appendChild(el('button', {'type':'button', 'data-v':k, 'aria-pressed': k === 0 ? 'true' : 'false', 'title':'Вариант ' + L(v) + ' — ' + v.name}, L(v)));
+  });
+  SLIDES.forEach(function(t, i){
+    var d = el('button', {'type':'button', 'class':'dot', 'aria-label':'Слайд ' + (i + 1) + ' — ' + t, 'data-i':i});
+    carDots.appendChild(d);
+  });
+  seg(carSeg, 'data-v', function(k){ car.v = +k; car.i = 0; renderCar(true); });
+  carDots.addEventListener('click', function(e){ var d = e.target.closest('.dot'); if (d){ car.i = +d.getAttribute('data-i'); renderCar(); } });
+  $('carPrev').addEventListener('click', function(){ stepCar(-1); });
+  $('carNext').addEventListener('click', function(){ stepCar(1); });
+  var builtFor = -1;
+  function renderCar(){
+    var v = VARIANTS[car.v];
+    if (builtFor !== car.v){
+      carTrack.innerHTML = '';
+      SLIDES.forEach(function(t, i){
+        carTrack.appendChild(el('img', {'src':src(v.id, i), 'width':1080, 'height':1350, 'alt':'Вариант ' + L(v) + ', слайд ' + (i + 1) + ' — ' + t, 'decoding':'async', 'draggable':'false'}));
+      });
+      builtFor = car.v;
+    }
+    press(carSeg, 'data-v', String(car.v));
+    $('carName').textContent = 'Вариант ' + L(v) + ' — ' + v.name;
+    $('carDesc').textContent = v.desc;
+    carTrack.style.transform = 'translateX(' + (-100 * car.i) + '%)';
+    carDots.querySelectorAll('.dot').forEach(function(d, i){ d.setAttribute('aria-current', i === car.i ? 'true' : 'false'); });
+    $('carPrev').disabled = car.i === 0;
+    $('carNext').disabled = car.i === SLIDES.length - 1;
+    $('carCount').textContent = (car.i + 1) + ' / ' + SLIDES.length + ' · ' + SLIDES[car.i];
+  }
+  function stepCar(d){ var n = car.i + d; if (n < 0 || n >= SLIDES.length) return; car.i = n; renderCar(); }
+  var carMoved = false;
+  swipe($('carView'), function(d){ carMoved = true; stepCar(d); });
+  $('carView').addEventListener('click', function(){ if (carMoved){ carMoved = false; return; } openLb(VARIANTS[car.v].id, car.i); });
+
+  /* Свайп */
+  function swipe(node, onStep){
+    var x0 = null, y0 = 0;
+    node.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+    node.addEventListener('touchend', function(e){
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) onStep(dx < 0 ? 1 : -1);
+    });
+  }
+
+  /* Крупный просмотр */
+  var lb = $('lb'), lbSeg = $('lbSeg'), lbLo = $('lbLo'), lbHi = $('lbHi');
+  var st = {set:'a', i:0}, lastFocus = null, cache = {};
+  VARIANTS.forEach(function(v){
+    lbSeg.appendChild(el('button', {'type':'button', 'data-set':v.id, 'aria-pressed':'false', 'title':'Вариант ' + L(v) + ' — ' + v.name}, L(v)));
+  });
+  seg(lbSeg, 'data-set', function(s){ st.set = s; renderLb(); });
+  function count(){ return st.set === 'ref' ? REF_COUNT : SLIDES.length; }
+  function preload(set, i){ var u = src(set, i); if (!cache[u]){ var im = new Image(); im.decoding = 'async'; im.src = u; cache[u] = im; } return cache[u]; }
+  function openLb(set, i){
+    lastFocus = document.activeElement;
+    st.set = set; st.i = i; lb.hidden = false; document.body.style.overflow = 'hidden';
+    renderLb(); lb.focus({preventScroll:true});
+  }
+  function closeLb(){
+    lb.hidden = true; document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function renderLb(){
+    var isRef = st.set === 'ref';
+    lbSeg.hidden = isRef;
+    press(lbSeg, 'data-set', st.set);
+    var u = src(st.set, st.i);
+    lbHi.classList.remove('ready');
+    lbLo.src = src(st.set, st.i, true);
+    var im = preload(st.set, st.i);
+    var show = function(){ if (lbHi.getAttribute('data-u') === u) lbHi.classList.add('ready'); };
+    lbHi.setAttribute('data-u', u); lbHi.src = u;
+    if (im.complete && im.naturalWidth) show(); else { im.addEventListener('load', show, {once:true}); lbHi.addEventListener('load', show, {once:true}); }
+    var cap;
+    if (isRef){
+      cap = '<b>Референс Phygital+</b>Фото ' + (st.i + 1) + ' / ' + REF_COUNT;
+      lbHi.alt = 'Референс Phygital+, фото ' + (st.i + 1);
+    } else {
+      var v = VARIANTS.filter(function(x){ return x.id === st.set; })[0];
+      cap = '<b>Вариант ' + L(v) + ' — ' + v.name + '</b>Слайд ' + (st.i + 1) + ' / ' + SLIDES.length + ' · ' + SLIDES[st.i];
+      lbHi.alt = 'Вариант ' + L(v) + ', слайд ' + (st.i + 1) + ' — ' + SLIDES[st.i];
+      VARIANTS.forEach(function(x){ preload(x.id, st.i); });
+    }
+    $('lbCap').innerHTML = cap;
+    $('lbPrev').disabled = st.i === 0;
+    $('lbNext').disabled = st.i === count() - 1;
+    if (st.i + 1 < count()) preload(st.set, st.i + 1);
+  }
+  function stepLb(d){ var n = st.i + d; if (n < 0 || n >= count()) return; st.i = n; renderLb(); }
+  $('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); stepLb(-1); });
+  $('lbNext').addEventListener('click', function(e){ e.stopPropagation(); stepLb(1); });
+  $('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){
+    if (e.target === lb || e.target === $('lbStage') || e.target.classList.contains('lb-top') || e.target.classList.contains('lb-hint')) closeLb();
+  });
+  swipe($('lbFig'), stepLb);
+
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!lb.hidden){
+      if (e.key === 'Escape'){ closeLb(); e.preventDefault(); return; }
+      if (e.key === 'ArrowLeft'){ stepLb(-1); e.preventDefault(); return; }
+      if (e.key === 'ArrowRight'){ stepLb(1); e.preventDefault(); return; }
+      if (st.set !== 'ref'){
+        var k = e.key.toLowerCase();
+        var map = {a:'a', b:'b', c:'c', d:'d', '1':'a', '2':'b', '3':'c', '4':'d', 'ф':'a', 'и':'b', 'с':'c', 'в':'d'};
+        if (map[k]){ st.set = map[k]; renderLb(); e.preventDefault(); }
+      }
+      if (e.key === 'Tab'){
+        var f = Array.prototype.filter.call(lb.querySelectorAll('button'), function(b){ return !b.disabled && b.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ last.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
+      }
+      return;
+    }
+    if (!$('carousel').hidden){
+      if (e.key === 'ArrowLeft'){ stepCar(-1); e.preventDefault(); }
+      if (e.key === 'ArrowRight'){ stepCar(1); e.preventDefault(); }
+    }
+  });
+
+  /* Ссылки на состояние: #ref, #carousel, #carousel-b, #view-c3 (крупный просмотр варианта C, слайд 3) */
+  var h = location.hash;
+  if (h.indexOf('ref') > -1){ $('refToggle').checked = true; $('ref').hidden = false; }
+  var m = h.match(/carousel(?:-([abcd]))?/);
+  if (m){ if (m[1]) car.v = 'abcd'.indexOf(m[1]); setMode('carousel'); }
+  m = h.match(/view-([abcd])([1-5])/);
+  if (m) openLb(m[1], +m[2] - 1);
+})();
+</script>
+</body>
+</html>
