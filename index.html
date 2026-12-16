@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%236646EE'/%3E%3C/svg%3E">
-<title>Зимние ракурсы · Раунд 3 (только Onest)</title>
+<title>Зимние ракурсы · Раунд 4 (брендбук)</title>
 <style>
 /* Токены доски.
    Цвет: нейтраль #F2F2F4 - чтобы и светлые, и графитовые слайды читались по краю;
@@ -44,6 +44,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing:-.01em}
 .lead{margin:var(--s3) 0 0;font-size:var(--t-m);color:var(--muted);max-width:60ch}
 
+.rounds{margin-bottom:var(--s5)}
+.rounds button{padding:8px 18px;font-size:var(--t-s)}
+
 /* Панель управления */
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);
   -webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
@@ -75,7 +78,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 .ref-post h3{margin:0 0 var(--s3);font-size:var(--t-xs);font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 
 /* Ряды вариантов */
-.variant{padding:var(--s7) 0 0}
+.variant{padding:var(--s7) 0 0;scroll-margin-top:var(--s5)}
 .variant:last-child{padding-bottom:var(--s9)}
 .v-head{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
 .v-letter{display:inline-grid;place-items:center;min-width:40px;height:32px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent);
@@ -85,6 +88,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 .v-desc{margin:0 0 var(--s4);color:var(--muted)}
 
 .grid{display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:var(--s3)}
+.grid-15{grid-template-columns:repeat(5, minmax(0,1fr))}
 [data-size="large"] .grid{grid-template-columns:repeat(3, minmax(0,1fr));gap:var(--s5)}
 .ref .grid{gap:var(--s3)}
 .card{margin:0;min-width:0}
@@ -110,8 +114,8 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   transition:background-color var(--d-fast) var(--ease)}
 .icon-btn svg{width:20px;height:20px}
 .icon-btn:disabled{opacity:.35;cursor:default}
-.dots{display:flex;gap:var(--s1)}
-.dot{width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.dots{display:flex;gap:var(--s1);min-width:0}
+.dot{flex:0 1 28px;min-width:0;width:28px;height:28px;border:0;background:transparent;padding:0;display:grid;place-items:center}
 .dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.35;transition:opacity var(--d-fast) var(--ease), transform var(--d-fast) var(--ease)}
 .dot[aria-current="true"]::before{background:var(--accent);opacity:1;transform:scale(1.25)}
 [data-theme="dark"] .dot[aria-current="true"]::before{background:#A996FF}
@@ -155,6 +159,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   .bar-in{gap:var(--s2) var(--s3)}
   .group-label{display:none}
   .seg button{padding:6px 12px}
+  .rounds button{padding:8px 14px;font-size:var(--t-xs)}
   .grid, [data-size="large"] .grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;
     overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
     margin:0 calc(-1 * var(--pad));padding:0 var(--pad) var(--s1);scroll-padding:0 var(--pad);gap:var(--s3)}
@@ -165,6 +170,9 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   .v-head h2{font-size:20px}
   .viewport{width:min(100%, calc((100svh - 400px) * .8))}
   .car-name{font-size:20px}
+  .ctrls{gap:var(--s3);max-width:100%;padding:0 var(--pad)}
+  .ctrls .icon-btn{flex:none}
+  .dots{gap:0}
   .car{padding-top:var(--s4)}
   .lb-top{padding-top:var(--s2);padding-bottom:var(--s2);justify-content:space-between}
   .lb-cap{order:3;flex-basis:100%}
@@ -182,9 +190,13 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 <body>
 <header class="top">
   <div class="wrap">
+    <div class="seg rounds" id="roundSeg" role="group" aria-label="Раунд">
+      <button type="button" data-round="4" aria-pressed="true">Раунд&nbsp;4 (брендбук)</button>
+      <button type="button" data-round="3" aria-pressed="false">Раунд&nbsp;3 (15.12)</button>
+    </div>
     <p class="kicker">Phygital+ · карусель «Зимние ракурсы»</p>
-    <h1>Зимние ракурсы · Раунд&nbsp;3: только Onest</h1>
-    <p class="lead">Один шрифт Onest во&nbsp;всех вариантах. На&nbsp;слайде приёма 3&nbsp;кегля, на&nbsp;весь пост 4. Здесь по&nbsp;6&nbsp;слайдов подряд: обложка, 4&nbsp;приёма и&nbsp;финал; все 15&nbsp;слайдов каждого варианта уже собраны.</p>
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
   </div>
 </header>
 
@@ -252,18 +264,36 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     <figure class="lb-fig" id="lbFig"><img class="lo" id="lbLo" alt=""><img class="hi" id="lbHi" alt=""></figure>
     <button type="button" class="icon-btn next" id="lbNext" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <p class="lb-hint"><kbd>←</kbd> <kbd>→</kbd> слайды · <kbd>1</kbd>-<kbd>4</kbd> - вариант 3A-3D на этом же слайде · <kbd>Esc</kbd> - закрыть</p>
+  <p class="lb-hint"><kbd>←</kbd> <kbd>→</kbd> слайды · <kbd>1</kbd>-<kbd>4</kbd> - вариант <span id="lbRange"></span> на этом же слайде · <kbd>Esc</kbd> - закрыть</p>
 </div>
 
 <script>
 (function(){
-  var SLIDES = ['Обложка', 'Снежный ангел сверху', 'Ступня крупным планом', 'Из-за плеча', 'Вспышка в снегопад', 'Как повторить'];
-  var VARIANTS = [
-    {id:'3a', name:'Светлая серия, спокойный Onest', desc:'Обычное и среднее начертание. Один светлый фон, кадр и текст меняются сторонами. Кегли 24 / 32 / 64, на обложке и финале 96.'},
-    {id:'3b', name:'Светлый и лаванда через один, жирный Onest', desc:'Жирные заголовки строчными буквами против обычного текста. Фоны чередуются через слайд. Кегли 24 / 34 / 68, на обложке и финале 100.'},
-    {id:'3c', name:'Светлая серия с рамкой, графичный Onest', desc:'Каллиграфии больше нет: обложку и финал держит ступенчатый заголовок. Подсказки и промт одного кегля, различаются весом, цветом и линиями. Кегли 24 / 32 / 64, на обложке и финале 96.'},
-    {id:'3d', name:'Тёмный холст, чистый Onest', desc:'Лёгкие заголовки на графите, полужирные только метки. Обложка с фиолетовым градиентом. Кегли 24 / 34 / 64, на обложке и финале 96.'}
-  ];
+  var ROUNDS = {
+    4: {
+      title:'Раунд 4 (брендбук)', h1:'Зимние ракурсы · Раунд&nbsp;4: по&nbsp;брендбуку',
+      lead:'Четыре варианта по&nbsp;брендбуку Phygital+ и&nbsp;правкам от&nbsp;16.12. На&nbsp;слайдах приёмов нет верхней шапки, полосок, нумерации и&nbsp;строки «как снять», название нейросети стоит под заголовком, промпт крупнее. В&nbsp;каждом варианте все 15&nbsp;слайдов.',
+      slides:['Обложка', 'Снежный ангел', 'Ступня крупно', 'Из-за плеча', 'Вспышка в снегопад', 'Зеркало льда', 'Сквозь сосульки', 'Луна на телевике', 'От первого лица', 'Снизу с земли', 'Контровой свет', 'Подо льдом', 'Макро инея', 'Стоп-кадр прыжка', 'Как повторить'],
+      variants:[
+        {id:'4a', name:'Чистый светлый, Onest', desc:'Светлый фон, белая карточка промпта и один фиолетовый акцент. Заголовок и тег слева, кадр справа. Кегли\u00a028\u00a0/\u00a036\u00a0/\u00a056, на обложке и финале\u00a0150.'},
+        {id:'4b', name:'Графит, Onest', desc:'Тёмный фон, кадр под обрез в правом верхнем углу, промпт прямо на графите. Кегли\u00a028\u00a0/\u00a036\u00a0/\u00a056, на обложке и финале\u00a0150.'},
+        {id:'4c', name:'Фиолетовый плакат, Oswald по брендбуку', desc:'Oswald по брендбуку: им набраны только заголовки, остальной текст в Onest. Фирменный фиолетовый на весь слайд, кадр в белой рамке. Кегли\u00a028\u00a0/\u00a034\u00a0/\u00a096, на обложке и финале\u00a0205.'},
+        {id:'4d', name:'Светлый градиент, Onest', desc:'Фон из брендбука. Читается сверху вниз: заголовок, тег, промпт, кадр под обрез справа внизу. Кегли\u00a028\u00a0/\u00a036\u00a0/\u00a072, на обложке и финале\u00a0150.'}
+      ]
+    },
+    3: {
+      title:'Раунд 3 (только Onest)', h1:'Зимние ракурсы · Раунд&nbsp;3: только Onest',
+      lead:'Один шрифт Onest во&nbsp;всех вариантах. На&nbsp;слайде приёма 3&nbsp;кегля, на&nbsp;весь пост 4. Здесь по&nbsp;6&nbsp;слайдов подряд: обложка, 4&nbsp;приёма и&nbsp;финал; все 15&nbsp;слайдов каждого варианта уже собраны.',
+      slides:['Обложка', 'Снежный ангел сверху', 'Ступня крупным планом', 'Из-за плеча', 'Вспышка в снегопад', 'Как повторить'],
+      variants:[
+        {id:'3a', name:'Светлая серия, спокойный Onest', desc:'Обычное и среднее начертание. Один светлый фон, кадр и текст меняются сторонами. Кегли 24 / 32 / 64, на обложке и финале 96.'},
+        {id:'3b', name:'Светлый и лаванда через один, жирный Onest', desc:'Жирные заголовки строчными буквами против обычного текста. Фоны чередуются через слайд. Кегли 24 / 34 / 68, на обложке и финале 100.'},
+        {id:'3c', name:'Светлая серия с рамкой, графичный Onest', desc:'Каллиграфии больше нет: обложку и финал держит ступенчатый заголовок. Подсказки и промт одного кегля, различаются весом, цветом и линиями. Кегли 24 / 32 / 64, на обложке и финале 96.'},
+        {id:'3d', name:'Тёмный холст, чистый Onest', desc:'Лёгкие заголовки на графите, полужирные только метки. Обложка с фиолетовым градиентом. Кегли 24 / 34 / 64, на обложке и финале 96.'}
+      ]
+    }
+  };
+  var round = 0, SLIDES, VARIANTS; /* текущий раунд, заполняет setRound */
   var REFS = {r1:{name:'Пост 1 · Dprofile', count:5}, r2:{name:'Пост 2 · Видеомодели', count:6}};
   function isRef(set){ return !!REFS[set]; }
   function src(set, i, small){ return 'assets/' + set + '/' + (i + 1) + (small ? '-s' : '') + '.webp'; }
@@ -282,21 +312,25 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   }
 
   /* Доска */
-  var board = $('board');
-  VARIANTS.forEach(function(v){
-    var s = el('section', {'class':'variant', 'id':'variant-' + v.id});
-    var w = el('div', {'class':'wrap'});
-    var head = el('div', {'class':'v-head'});
-    head.appendChild(el('span', {'class':'v-letter', 'aria-hidden':'true'}, L(v)));
-    head.appendChild(el('h2', {}, 'Вариант ' + L(v) + ' — ' + v.name));
-    w.appendChild(head);
-    w.appendChild(el('p', {'class':'v-desc'}, v.desc));
-    var g = el('div', {'class':'grid'});
-    SLIDES.forEach(function(t, i){
-      g.appendChild(card(v.id, i, 'Вариант ' + L(v) + ', слайд ' + (i + 1) + ' — ' + t, '<b>' + (i + 1) + '</b><span>' + t + '</span>'));
+  var board = $('board'), boards = {};
+  function buildBoard(){
+    var root = el('div', {});
+    VARIANTS.forEach(function(v){
+      var s = el('section', {'class':'variant', 'id':'variant-' + v.id});
+      var w = el('div', {'class':'wrap'});
+      var head = el('div', {'class':'v-head'});
+      head.appendChild(el('span', {'class':'v-letter', 'aria-hidden':'true'}, L(v)));
+      head.appendChild(el('h2', {}, 'Вариант ' + L(v) + ' — ' + v.name));
+      w.appendChild(head);
+      w.appendChild(el('p', {'class':'v-desc'}, v.desc));
+      var g = el('div', {'class': SLIDES.length === 15 ? 'grid grid-15' : 'grid'});
+      SLIDES.forEach(function(t, i){
+        g.appendChild(card(v.id, i, 'Вариант ' + L(v) + ', слайд ' + (i + 1) + ' — ' + t, '<b>' + (i + 1) + '</b><span>' + t + '</span>'));
+      });
+      w.appendChild(g); s.appendChild(w); root.appendChild(s);
     });
-    w.appendChild(g); s.appendChild(w); board.appendChild(s);
-  });
+    return root;
+  }
   Object.keys(REFS).forEach(function(key){
     var p = REFS[key], box = el('div', {'class':'ref-post'});
     box.appendChild(el('h3', {}, p.name));
@@ -327,6 +361,29 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   try{ var saved = localStorage.getItem('board-theme'); if (saved === 'dark'){ document.documentElement.setAttribute('data-theme', 'dark'); press($('themeSeg'), 'data-theme', 'dark'); } }catch(_){}
   $('refToggle').addEventListener('change', function(){ $('ref').hidden = !this.checked; });
 
+  function setRound(n){
+    if (n === round) return;
+    round = n; SLIDES = ROUNDS[n].slides; VARIANTS = ROUNDS[n].variants;
+    press($('roundSeg'), 'data-round', String(n));
+    document.title = 'Зимние ракурсы · ' + ROUNDS[n].title;
+    $('title').innerHTML = ROUNDS[n].h1; $('lead').innerHTML = ROUNDS[n].lead;
+    $('lbRange').textContent = L(VARIANTS[0]) + '-' + L(VARIANTS[VARIANTS.length - 1]);
+    if (!boards[n]) board.appendChild(boards[n] = buildBoard());
+    for (var k in boards) boards[k].hidden = +k !== n;
+    carSeg.innerHTML = carDots.innerHTML = lbSeg.innerHTML = '';
+    VARIANTS.forEach(function(v, k){
+      var title = 'Вариант ' + L(v) + ' — ' + v.name;
+      carSeg.appendChild(el('button', {'type':'button', 'data-v':k, 'aria-pressed':'false', 'title':title}, L(v)));
+      lbSeg.appendChild(el('button', {'type':'button', 'data-set':v.id, 'aria-pressed':'false', 'title':title}, L(v)));
+    });
+    SLIDES.forEach(function(t, i){
+      carDots.appendChild(el('button', {'type':'button', 'class':'dot', 'aria-label':'Слайд ' + (i + 1) + ' — ' + t, 'data-i':i}));
+    });
+    car.i = 0;
+    if (!$('carousel').hidden) renderCar();
+  }
+  seg($('roundSeg'), 'data-round', function(n){ setRound(+n); history.replaceState(null, '', '#round-' + n); });
+
   function setMode(m){
     board.hidden = m !== 'board';
     $('carousel').hidden = m !== 'carousel';
@@ -338,26 +395,23 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
   /* Карусель */
   var car = {v:0, i:0};
   var carSeg = $('carSeg'), carTrack = $('carTrack'), carDots = $('carDots');
-  VARIANTS.forEach(function(v, k){
-    carSeg.appendChild(el('button', {'type':'button', 'data-v':k, 'aria-pressed': k === 0 ? 'true' : 'false', 'title':'Вариант ' + L(v) + ' — ' + v.name}, L(v)));
-  });
-  SLIDES.forEach(function(t, i){
-    var d = el('button', {'type':'button', 'class':'dot', 'aria-label':'Слайд ' + (i + 1) + ' — ' + t, 'data-i':i});
-    carDots.appendChild(d);
-  });
   seg(carSeg, 'data-v', function(k){ car.v = +k; renderCar(); });
   carDots.addEventListener('click', function(e){ var d = e.target.closest('.dot'); if (d){ car.i = +d.getAttribute('data-i'); renderCar(); } });
   $('carPrev').addEventListener('click', function(){ stepCar(-1); });
   $('carNext').addEventListener('click', function(){ stepCar(1); });
-  var builtFor = -1;
+  var builtFor = '';
   function renderCar(){
     var v = VARIANTS[car.v];
-    if (builtFor !== car.v){
+    if (builtFor !== v.id){
       carTrack.innerHTML = '';
       SLIDES.forEach(function(t, i){
-        carTrack.appendChild(el('img', {'src':src(v.id, i), 'width':1080, 'height':1350, 'alt':'Вариант ' + L(v) + ', слайд ' + (i + 1) + ' — ' + t, 'decoding':'async', 'draggable':'false'}));
+        carTrack.appendChild(el('img', {'src':src(v.id, i, true), 'width':1080, 'height':1350, 'alt':'Вариант ' + L(v) + ', слайд ' + (i + 1) + ' — ' + t, 'decoding':'async', 'draggable':'false'}));
       });
-      builtFor = car.v;
+      builtFor = v.id;
+    }
+    /* крупные файлы - только текущий слайд и соседние, остальные ждут на миниатюрах */
+    for (var n = Math.max(0, car.i - 1); n <= Math.min(SLIDES.length - 1, car.i + 1); n++){
+      var big = src(v.id, n); if (carTrack.children[n].getAttribute('src') !== big) carTrack.children[n].setAttribute('src', big);
     }
     press(carSeg, 'data-v', String(car.v));
     $('carName').textContent = 'Вариант ' + L(v) + ' — ' + v.name;
@@ -386,10 +440,7 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
 
   /* Крупный просмотр */
   var lb = $('lb'), lbSeg = $('lbSeg'), lbLo = $('lbLo'), lbHi = $('lbHi');
-  var st = {set:'3a', i:0}, lastFocus = null, cache = {};
-  VARIANTS.forEach(function(v){
-    lbSeg.appendChild(el('button', {'type':'button', 'data-set':v.id, 'aria-pressed':'false', 'title':'Вариант ' + L(v) + ' — ' + v.name}, L(v)));
-  });
+  var st = {set:'4a', i:0}, lastFocus = null, cache = {};
   seg(lbSeg, 'data-set', function(s){ st.set = s; renderLb(); });
   function count(){ return isRef(st.set) ? REFS[st.set].count : SLIDES.length; }
   function preload(set, i){ var u = src(set, i); if (!cache[u]){ var im = new Image(); im.decoding = 'async'; im.src = u; cache[u] = im; } return cache[u]; }
@@ -445,8 +496,8 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
       if (e.key === 'ArrowRight'){ stepLb(1); e.preventDefault(); return; }
       if (!isRef(st.set)){
         var k = e.key.toLowerCase();
-        var map = {'1':'3a', '2':'3b', '3':'3c', '4':'3d', a:'3a', b:'3b', c:'3c', d:'3d', 'ф':'3a', 'и':'3b', 'с':'3c', 'в':'3d'};
-        if (map[k]){ st.set = map[k]; renderLb(); e.preventDefault(); }
+        var map = {'1':0, '2':1, '3':2, '4':3, a:0, b:1, c:2, d:3, 'ф':0, 'и':1, 'с':2, 'в':3};
+        if (map[k] != null){ st.set = VARIANTS[map[k]].id; renderLb(); e.preventDefault(); }
       }
       if (e.key === 'Tab'){
         var f = Array.prototype.filter.call(lb.querySelectorAll('button'), function(b){ return !b.disabled && b.offsetParent !== null; });
@@ -465,13 +516,22 @@ h1{margin:0;font-size:var(--t-xl);line-height:1.1;font-weight:600;letter-spacing
     }
   });
 
-  /* Ссылки на состояние: #ref, #carousel, #carousel-3b, #view-3c3 (крупный просмотр варианта 3C, слайд 3) */
-  var h = location.hash.toLowerCase();
-  if (h.indexOf('ref') > -1){ $('refToggle').checked = true; $('ref').hidden = false; }
-  var m = h.match(/carousel(?:-[23]?([abcd]))?/);
-  if (m){ if (m[1]) car.v = 'abcd'.indexOf(m[1]); setMode('carousel'); }
-  m = h.match(/view-[23]?([abcd])([1-6])/);
-  if (m) openLb('3' + m[1], +m[2] - 1);
+  /* Ссылки на состояние: #round-3, #ref, #carousel, #carousel-4b, #variant-4b, #view-4c15 (крупный просмотр варианта 4C, слайд 15).
+     Старые ссылки (#view-3c3, #view-2c3, #view-c3, #carousel-3b) ведут в раунд 3: до раунда 4 всё было на этой доске. */
+  function openHash(){
+    var h = location.hash.toLowerCase(), m = h.match(/(view|carousel|variant)-([234]?)([abcd])(\d*)/);
+    var r = h.match(/round-([34])/);
+    if (!lb.hidden) closeLb();
+    setRound(m ? (m[2] === '4' ? 4 : 3) : r ? +r[1] : round || 4);
+    if (h.indexOf('ref') > -1){ $('refToggle').checked = true; $('ref').hidden = false; }
+    if (m) car.v = 'abcd'.indexOf(m[3]);
+    if (h.indexOf('carousel') > -1) setMode('carousel');
+    else if (m) setMode('board');
+    if (m && m[1] === 'view' && +m[4] >= 1 && +m[4] <= SLIDES.length) openLb(round + m[3], +m[4] - 1);
+    if (m && m[1] === 'variant') $('variant-' + round + m[3]).scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
 })();
 </script>
 </body>
